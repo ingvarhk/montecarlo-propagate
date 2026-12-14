@@ -3,6 +3,18 @@ from collections.abc import Callable
 from numpy.typing import NDArray
 
 def propagate(rng: np.random.Generator, inputs: list[tuple], function: Callable, n_samples: int = 10_000) -> tuple[NDArray, ...]:
+    """Propagate uncertainties using monte carlo simulation
+
+    Args:
+        rng: Random number generator.
+        inputs: List containing the input distributions and their parameters.
+        function: Function that the generated samples are passed through.
+        n_samples: Number of samples to generate.
+
+    Returns:
+        A tuple containing the result distribution and the generated input samples.
+    """
+
     samples = []
 
     for variable in inputs:
