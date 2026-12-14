@@ -11,18 +11,18 @@ def propagate(rng: np.random.Generator, inputs: list[tuple], function: Callable,
                 sample = rng.normal(loc=variable[1], scale=variable[2], size=n_samples)
             case "poisson":
                 assert len(variable) == 2, "Poisson distribution requires one parameter (lambda)"
-                sample = rng.poisson(lam=variable[1])
+                sample = rng.poisson(lam=variable[1], size=n_samples)
             case "constant":
-                assert len(variable == 2), "Constant distribution returns sample of the input number (constant)"
+                assert len(variable) == 2, "Constant distribution returns sample of the input number (constant)"
                 sample = np.full(n_samples, variable[1])
             case "empirical":
-                assert len(variable == 2), "Empirical distributation requires list of predefined sample data (data)"
+                assert len(variable) == 2, "Empirical distributation requires list of predefined sample data (data)"
                 sample = variable[1]
-            case _: raise f"Input variable type '{variable[0]}' is not defined"
+            case _: raise Exception(f"Input variable type '{variable[0]}' is not defined")
             
         samples.append(sample)
 
     # Passing it through the given function
-    result_dist = function(**samples)
+    result_dist = function(*samples)
 
-    return result_dist
+    return result_dist, *samples
