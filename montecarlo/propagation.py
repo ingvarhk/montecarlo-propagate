@@ -18,7 +18,10 @@ def propagate(rng: np.random.Generator, inputs: list[tuple], function: Callable,
                 sample = np.full(n_samples, variable[1])
             case "empirical":
                 assert len(variable) == 2, "Bootstrapping requires input sample data (data)"
-                sample = rng.choice(variable[1], size=n_samples, replace=True)
+                sample = rng.choice(variable[1], replace=True, size=n_samples)
+            case "uniform":
+                assert len(variable) == 3, "The uniform distribution requires two parameters (low, high)"
+                sample = rng.uniform(variable[1], variable[2], size=n_samples)
             case _: raise Exception(f"Input sample type '{variable[0]}' is not defined")
             
         samples.append(sample)
