@@ -1,0 +1,28 @@
+import numpy as np
+from collections.abc import Callable
+
+def propagate(rng: np.random.Generator, inputs: list[tuple], function: Callable, n_samples: int = 10_000):
+    samples = []
+
+    for variable in inputs:
+        match variable[0]:
+            case "normal":
+                assert len(variable) == 3, "Normal distribution requires two parameters (mean, sigma)"
+                sample = rng.normal(loc=variable[1], scale=variable[2], size=n_samples)
+            case "poisson":
+                assert len(variable) == 2, "Poisson distribution requires one parameter (lambda)"
+                sample = rng.poisson(lam=variable[1])
+            case "constant":
+                assert len(variable == 2), "Constant distribution returns sample of the input number (constant)"
+                sample = np.full(n_samples, variable[1])
+            case "empirical":
+                assert len(variable == 2), "Empirical distributation requires list of predefined sample data (data)"
+                sample = variable[1]
+            case _: raise f"Input variable type '{variable[0]}' is not defined"
+            
+        samples.append(sample)
+
+    # Passing it through the given function
+    result_dist = function(**samples)
+
+    return result_dist
