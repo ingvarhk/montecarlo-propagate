@@ -1,7 +1,8 @@
 import numpy as np
 from collections.abc import Callable
+from numpy.typing import NDArray
 
-def propagate(rng: np.random.Generator, inputs: list[tuple], function: Callable, n_samples: int = 10_000):
+def propagate(rng: np.random.Generator, inputs: list[tuple], function: Callable, n_samples: int = 10_000) -> tuple[NDArray, ...]:
     samples = []
 
     for variable in inputs:
