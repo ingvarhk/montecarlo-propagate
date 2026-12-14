@@ -17,9 +17,9 @@ def propagate(rng: np.random.Generator, inputs: list[tuple], function: Callable,
                 assert len(variable) == 2, "Constant distribution returns sample of the input number (constant)"
                 sample = np.full(n_samples, variable[1])
             case "empirical":
-                assert len(variable) == 2, "Empirical distributation requires list of predefined sample data (data)"
-                sample = variable[1]
-            case _: raise Exception(f"Input variable type '{variable[0]}' is not defined")
+                assert len(variable) == 2, "Bootstrapping requires input sample data (data)"
+                sample = rng.choice(variable[1], size=n_samples, replace=True)
+            case _: raise Exception(f"Input sample type '{variable[0]}' is not defined")
             
         samples.append(sample)
 
