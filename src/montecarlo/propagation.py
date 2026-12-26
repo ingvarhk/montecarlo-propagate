@@ -1,6 +1,7 @@
 import numpy as np
-from collections.abc import Callable
 from numpy.typing import NDArray
+from collections.abc import Callable
+from typing import Any
 
 def propagate(rng: np.random.Generator, inputs: list[tuple], function: Callable, n_samples: int = 10_000) -> tuple[NDArray, ...]:
     """Propagate uncertainties using monte carlo simulation
@@ -42,3 +43,13 @@ def propagate(rng: np.random.Generator, inputs: list[tuple], function: Callable,
     result_dist = function(*samples)
 
     return result_dist, *samples
+
+
+
+# in our package:
+def propagate(inputs, rng):
+    ...
+    for input in inputs:
+        sample = input.sample(rng)  # <-- GENERATING RANDOM NUMBERS LOOK THE SAME _REGARDLESS_ OF THE INPUT TYPE!!
+    ...
+
