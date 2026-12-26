@@ -6,7 +6,7 @@ Propagating uncertainties using Monte Carlo simulation has a few advantages:
 - We can inspect the actual output distribution instead of relying on descriptors like mean and variance.
 
 ## Installation
-- Clone the repository (`git clone [https://github.com/ingvarhk/montecarlo-propagate.git](https://github.com/ingvarhk/montecarlo-propagate.git)`)
+- Clone the repository (`git clone https://github.com/ingvarhk/montecarlo-propagate.git`)
 - Activate your conda environment (`conda activate datf`)
 - Go to project (`cd montecarlo`) and install with `pip install .`
 
