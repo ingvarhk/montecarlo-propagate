@@ -2,7 +2,7 @@ import numpy as np
 from numpy.typing import NDArray
 from collections.abc import Callable
 
-from kinds import RandomInput
+from montecarlo.kinds import RandomInput
 
 def propagate(rng: np.random.Generator, inputs: list[RandomInput], function: Callable, n_samples: int = 10_000) -> tuple[NDArray, ...]:
     """Propagate uncertainties using monte carlo simulation
@@ -17,10 +17,12 @@ def propagate(rng: np.random.Generator, inputs: list[RandomInput], function: Cal
         A tuple containing the result distribution and the generated input samples.
     """
 
+    samples = []
     for input in inputs:
         sample = input.sample(rng, n_samples)
+        samples.append(sample)
 
     # Passing it through the given function
-    result_dist = function(*sample)
+    result_dist = function(*samples)
 
     return result_dist, *sample

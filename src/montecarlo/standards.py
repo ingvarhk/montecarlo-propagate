@@ -1,7 +1,7 @@
 import numpy as np
 from numpy.typing import NDArray
 
-from kinds import RandomInput
+from montecarlo.kinds import RandomInput
 
 class Normal(RandomInput):
     def __init__(self, mean: float, std: float) -> None:
