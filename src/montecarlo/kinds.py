@@ -9,7 +9,7 @@ class RandomInput:
         raise NotImplementedError
     
 class Constant(RandomInput):
-    """The constant sample
+    """Constant sample (always draws the given value)
 
     Attributes:
         value (float): The constant value
@@ -35,7 +35,7 @@ class Empirical(RandomInput):
         return rng.choice(self.data, replace=True, size=n_samples)
 
 class Model(RandomInput):
-    """Custom sampling function
+    """Custom sampling function (e.g. for distributions not defined in standards.py)
 
     Attributes:
         model (Callable): The function we want to generate a sample from
