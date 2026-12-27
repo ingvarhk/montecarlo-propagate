@@ -8,7 +8,7 @@ Propagating uncertainties using Monte Carlo simulation has a few advantages:
 ## Installation
 - Clone the repository (`git clone https://github.com/ingvarhk/montecarlo-propagate.git`)
 - Activate your conda environment (`conda activate datf`)
-- Go to project (`cd montecarlo`) and install with `pip install .`
+- Go to project (`cd montecarlo-propagate`) and install with `pip install .`
 
 ## Main API
 - Distributions and sample generators inherit the `RandomInput` type. This object requires a `sample()` method to be present (with arguments `rng` and `n_samples`).
