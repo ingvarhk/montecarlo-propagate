@@ -12,7 +12,7 @@ Propagating uncertainties using Monte Carlo simulation has a few advantages:
 
 ## Main API
 - Distributions and sample generators inherit the `RandomInput` type. This object requires a `sample()` method to be present (with arguments `rng` and `n_samples`).
-- The package includes some pre-defined distributions like `Normal`, `Poisson` and `Uniform`. Other sample generators include `Constant`, `Empirical`, and `Model`.
+- The package includes some pre-defined distributions like `Normal`, `Poisson` and `Uniform`. Other sample generators include `Constant`, `Empirical`, and `Model` (the last can be used to create custom distribution, by passing a callable when initialising).
 - Finally, the samples can be passed through a model using the `propagate` function.
 
 ## Minimal Example
