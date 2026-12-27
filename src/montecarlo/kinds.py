@@ -9,6 +9,12 @@ class RandomInput:
         raise NotImplementedError
     
 class Constant(RandomInput):
+    """The constant sample
+
+    Attributes:
+        value (float): The constant value
+    """
+    
     def __init__(self, value: float) -> None:
         self.value = value
 
@@ -16,6 +22,12 @@ class Constant(RandomInput):
         return np.full(n_samples, self.value)
 
 class Empirical(RandomInput):
+    """Bootstrapping (sampling input dataset with replacement)
+
+    Attributes:
+        data (NDArray): The input empirical data we want to bootstrap 
+    """
+
     def __init__(self, data: NDArray) -> None:
         self.data = data
 
@@ -23,6 +35,12 @@ class Empirical(RandomInput):
         return rng.choice(self.data, replace=True, size=n_samples)
 
 class Model(RandomInput):
+    """Custom sampling function
+
+    Attributes:
+        model (Callable): The function we want to generate a sample from
+    """
+    
     def __init__(self, model: Callable[[np.random.Generator], Any]) -> None:
         self.model = model
 
