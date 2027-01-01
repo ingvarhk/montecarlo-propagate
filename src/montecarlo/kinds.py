@@ -45,4 +45,4 @@ class Model(RandomInput):
         self.model = model
 
     def sample(self, rng: np.random.Generator, n_samples: int) -> list[Any]:
-        return [self.model(rng) for _ in range(0, n_samples)]
+        return np.array([self.model(rng) for _ in range(0, n_samples)])
