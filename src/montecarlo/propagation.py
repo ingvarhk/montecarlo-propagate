@@ -17,12 +17,10 @@ def propagate(rng: np.random.Generator, inputs: list[RandomInput], function: Cal
         A tuple containing the result distribution and the generated input samples.
     """
 
-    samples = []
-    for input in inputs:
-        sample = input.sample(rng, n_samples)
-        samples.append(sample)
+    # Draw samples
+    samples = [input.sample(rng, n_samples) for input in inputs]
 
     # Passing it through the given function
     result_dist = function(*samples)
 
-    return result_dist, *sample
+    return result_dist, *samples
